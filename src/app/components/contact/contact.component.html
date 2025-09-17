@@ -1,0 +1,60 @@
+<app-header></app-header>
+<div class="contact-container">
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="icon"><i class="material-icons">location_on</i></div>
+      <div class="card-title">Adresse</div>
+      <div class="card-content">8 Rue Habib Chrita<br>Lac 2, Tunisie</div>
+    </div>
+    <div class="contact-card">
+      <div class="icon"><i class="material-icons">phone</i></div>
+      <div class="card-title">Tél</div>
+      <div class="card-content">+216 95 864 880</div>
+    </div>
+    <div class="contact-card">
+      <div class="icon"><i class="material-icons">email</i></div>
+      <div class="card-title">e-mail</div>
+      <div class="card-content">contact&#64;InvestiTounsi.tn</div>
+    </div>
+  </div>
+
+  <div class="contact-main">
+    <form class="contact-form">
+      <input type="text" placeholder="Votre Prénom et Nom" required>
+      <input type="email" placeholder="Votre e-mail" required>
+      <input type="tel" placeholder="Votre Téléphone" required>
+      <select required>
+        <option value="" disabled selected>Sélectionnez l'objet de votre demande</option>
+        <option value="info">Demande d'information</option>
+        <option value="support">Support</option>
+        <option value="autre">Autre</option>
+      </select>
+      <textarea rows="4" placeholder="Votre message" required></textarea>
+      <button type="submit">Envoyer</button>
+    </form>
+    <div class="contact-map">
+      <iframe src="https://www.google.com/maps?q=8+Rue+Habib+Chrita,+Ariana,+Tunisie&output=embed" width="100%" height="300" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+
+  <div class="contact-bottom">
+    <div class="contact-why">
+      <div class="why-title">Pourquoi nous choisir ?</div>
+      <ul>
+        <li><b>Expertise de plus de 15 ans</b> dans l'investissement</li>
+        <li><b>Accompagnement personnalisé</b> 24h/7j</li>
+        <li>Plateforme 100% sécurisée et réglementée</li>
+        <li>Transparence totale sur les frais et performances</li>
+      </ul>
+    </div>
+    <div class="contact-hours">
+      <div class="hours-title">Horaires d'ouverture</div>
+      <ul>
+        <li>Lundi - Vendredi: <span>9h00 - 18h00</span></li>
+        <li>Samedi: <span>9h00 - 12h00</span></li>
+        <li>Dimanche: <span>Fermé</span></li>
+      </ul>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

@@ -1,0 +1,117 @@
+<div class="appointment-container">
+    <h2>Prendre un Rendez-vous</h2>
+    
+    <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()" class="appointment-form">
+      
+      <!-- Informations client -->
+      <div class="form-group">
+        <label for="clientName">Nom complet *</label>
+        <input 
+          type="text" 
+          id="clientName" 
+          formControlName="clientName" 
+          [class.is-invalid]="isSubmitted && f['clientName'].invalid"
+          placeholder="Votre nom complet">
+        <div *ngIf="isSubmitted && f['clientName'].invalid" class="error-message">
+          <span *ngIf="f['clientName'].errors?.['required']">Le nom est requis</span>
+          <span *ngIf="f['clientName'].errors?.['minlength']">Minimum 2 caractères</span>
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="clientEmail">Email *</label>
+        <input 
+          type="email" 
+          id="clientEmail" 
+          formControlName="clientEmail" 
+          [class.is-invalid]="isSubmitted && f['clientEmail'].invalid"
+          placeholder="votre@email.com">
+        <div *ngIf="isSubmitted && f['clientEmail'].invalid" class="error-message">
+          <span *ngIf="f['clientEmail'].errors?.['required']">L'email est requis</span>
+          <span *ngIf="f['clientEmail'].errors?.['email']">Format d'email invalide</span>
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="clientPhone">Téléphone *</label>
+        <input 
+          type="tel" 
+          id="clientPhone" 
+          formControlName="clientPhone" 
+          [class.is-invalid]="isSubmitted && f['clientPhone'].invalid"
+          placeholder="0123456789">
+        <div *ngIf="isSubmitted && f['clientPhone'].invalid" class="error-message">
+          <span *ngIf="f['clientPhone'].errors?.['required']">Le téléphone est requis</span>
+          <span *ngIf="f['clientPhone'].errors?.['pattern']">10 chiffres requis</span>
+        </div>
+      </div>
+  
+      <!-- Date et heure -->
+      <div class="form-group">
+        <label for="appointmentDate">Date *</label>
+        <input 
+          type="date" 
+          id="appointmentDate" 
+          formControlName="appointmentDate" 
+          [class.is-invalid]="isSubmitted && f['appointmentDate'].invalid"
+          [min]="getTodayDate()">
+        <div *ngIf="isSubmitted && f['appointmentDate'].invalid" class="error-message">
+          Date requise
+        </div>
+      </div>
+  
+      <div class="form-group" *ngIf="availableSlots.length > 0 && f['appointmentDate'].valid">
+        <label for="appointmentTime">Heure *</label>
+        <select 
+          id="appointmentTime" 
+          formControlName="appointmentTime" 
+          [class.is-invalid]="isSubmitted && f['appointmentTime'].invalid">
+          <option value="">Sélectionnez une heure</option>
+          <option *ngFor="let slot of availableSlots" [value]="slot">
+            {{ slot }}
+          </option>
+        </select>
+        <div *ngIf="isSubmitted && f['appointmentTime'].invalid" class="error-message">
+          Heure requise
+        </div>
+      </div>
+  
+      <div class="form-group" *ngIf="f['appointmentDate'].valid && availableSlots.length === 0">
+        <div class="info-message">
+          Aucun créneau disponible pour cette date. Veuillez choisir une autre date.
+        </div>
+      </div>
+  
+      <!-- Type de service -->
+      <div class="form-group">
+        <label for="serviceType">Type de service *</label>
+        <select 
+          id="serviceType" 
+          formControlName="serviceType" 
+          [class.is-invalid]="isSubmitted && f['serviceType'].invalid">
+          <option value="">Sélectionnez un service</option>
+          <option value="consultation">Consultation</option>
+          <option value="maintenance">Maintenance</option>
+          <option value="installation">Installation</option>
+          <option value="support">Support technique</option>
+        </select>
+        <div *ngIf="isSubmitted && f['serviceType'].invalid" class="error-message">
+          Service requis
+        </div>
+      </div>
+  
+      <!-- Notes -->
+      <div class="form-group">
+        <label for="notes">Notes supplémentaires</label>
+        <textarea 
+          id="notes" 
+          formControlName="notes" 
+          rows="4" 
+          placeholder="Informations supplémentaires...">
+        </textarea>
+      </div>
+  
+      <!-- Bouton de soumission -->
+      <button type="submit" class="submit-btn">Prendre Rendez-vous</button>
+    </form>
+  </div>

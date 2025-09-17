@@ -1,0 +1,18 @@
+<div class="code-analyzer-container" *ngIf="question">
+  <button class="back-button" type="button" (click)="goBack()">
+    <i class="material-icons">arrow_back</i> Cancel
+  </button>
+  
+  <h2>Edit Question</h2>
+  
+  <form (ngSubmit)="updateQuestion(question)" class="correction-analysis">
+    <div class="structure-correction">
+      <label for="text">Question Text:</label>
+      <textarea id="text" [(ngModel)]="question.text" name="text" required></textarea>
+    </div>
+    
+    <button type="submit" [disabled]="isLoading">Save Changes</button>
+  </form>
+</div>
+
+<div *ngIf="isLoading" class="response">Loading...</div>

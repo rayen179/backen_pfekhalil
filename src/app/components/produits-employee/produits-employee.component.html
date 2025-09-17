@@ -1,0 +1,116 @@
+<app-header></app-header>
+<div class="produits-container">
+    <!-- En-tête -->
+    <div class="header">
+      <h2>Mes Produits Créés</h2>
+      <button class="btn-refresh" (click)="refreshProduits()" [disabled]="isLoading">
+        
+        Actualiser
+      </button>
+      <button class="btn-refresh" (click)="ajouteProduit()" [disabled]="isLoading">
+        <span class="refresh-icon">🔄</span>
+        Ajoute Produit
+      </button>
+    </div>
+  
+    <!-- Chargement -->
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="spinner"></div>
+      <p>Chargement de vos produits...</p>
+    </div>
+  
+    <!-- Message d'erreur -->
+    <div *ngIf="errorMessage" class="error-container">
+      <div class="error-icon">⚠️</div>
+      <p>{{ errorMessage }}</p>
+      <button class="btn-retry" (click)="refreshProduits()">Réessayer</button>
+    </div>
+  
+    <!-- Aucun produit -->
+    <div *ngIf="!isLoading && !errorMessage && !hasProduits" class="empty-state">
+      <div class="empty-icon">📦</div>
+      <h3>Aucun produit créé</h3>
+      <p>Vous n'avez pas encore créé de produits.</p>
+      <a routerLink="/ajouteProduit" class="btn-create">Créer mon premier produit</a>
+    </div>
+  
+    <!-- Liste des produits -->
+    <div *ngIf="!isLoading && hasProduits" class="produits-grid">
+      <div *ngFor="let produit of produits" class="produit-card">
+        <!-- Image du produit -->
+        <div class="produit-image">
+          <img 
+            [src]="'https://localhost:7004/Upload/' + produit.image" 
+            [alt]="produit.nom"
+            onerror="this.src='assets/images/placeholder-product.png'"
+          >
+        </div>
+  
+        <!-- Informations du produit -->
+        <div class="produit-info">
+          <h3 class="produit-nom">{{ produit.nom }}</h3>
+          <p class="produit-description">{{ produit.description }}</p>
+          
+          <div class="produit-details">
+            <div class="detail-item">
+              <span class="label">Montant:</span>
+              <span class="value">{{ produit.montant | currency:'EUR':'symbol':'1.2-2' }}</span>
+            </div>
+            
+            <div class="detail-item">
+              <span class="label">Pourcentage:</span>
+              <span class="value">{{ produit.pourcentage }}%</span>
+            </div>
+            
+            <div class="detail-item">
+              <span class="label">Période:</span>
+              <span class="value">
+                {{ produit.dateDeDebut | date:'dd/MM/yyyy' }} - 
+                {{ produit.dateDeFin | date:'dd/MM/yyyy' }}
+              </span>
+            </div>
+          </div>
+  
+          <!-- Statut du produit -->
+          <div class="produit-status">
+            <span class="status-badge" [class]="getStatusBadgeClass(produit.status)">
+              {{ getStatusText(produit.status) }}
+            </span>
+          </div>
+        </div>
+  
+        <!-- Actions -->
+        <div class="produit-actions">
+          
+          
+          <button 
+            *ngIf="produit.status === 'pending'" 
+            class="btn-edit"
+            [routerLink]="['/modifier-produit', produit.id]"
+          >
+            Modifier
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Statistiques -->
+    <div *ngIf="hasProduits" class="stats-container">
+      <div class="stat-item">
+        <span class="stat-number">{{ produits.length }}</span>
+        <span class="stat-label">Total produits</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">{{ getApprovedCount() }}</span>
+        <span class="stat-label">Approuvés</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">{{ getPendingCount() }}</span>
+        <span class="stat-label">En attente</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">{{ getRejectedCount() }}</span>
+        <span class="stat-label">Rejetés</span>
+      </div>
+    </div>
+  </div>

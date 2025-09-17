@@ -1,0 +1,68 @@
+<div class="menu-header">
+  <div class="banner"></div>
+  <button class="admin-panel-button" (click)="navigateToMenu()">
+    <mat-icon>home</mat-icon>
+    <span>Espace utilisateur</span>
+  </button>
+  <button class="logout-button" id="signout" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Déconnexion</span>
+  </button>
+</div>
+<div class="quiz-container">
+  <mat-card class="quiz-card">
+
+    <mat-card-header>
+
+      <mat-card-title>Quiz</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="progress-container">
+        <mat-progress-bar mode="determinate" [value]="progress"></mat-progress-bar>
+        <span class="progress-text">Question {{currentQuestionIndex + 1}}/{{questions.length}}</span>
+      </div>
+
+      <div *ngIf="!quizCompleted" class="question-container">
+        <h2 class="question-text">{{questions[currentQuestionIndex].question}}</h2>
+
+        <div class="options-container">
+          <button mat-raised-button
+                  *ngFor="let option of questions[currentQuestionIndex].options; let i = index"
+                  [class.selected]="isAnswerSelected(i)"
+                  (click)="selectAnswer(i)"
+                  class="option-button">
+            {{option}}
+          </button>
+        </div>
+
+        <div class="navigation-buttons">
+          <button mat-button
+                  (click)="previousQuestion()"
+                  [disabled]="currentQuestionIndex === 0">
+            Précédent
+          </button>
+          <button mat-raised-button
+                  color="primary"
+                  (click)="nextQuestion()"
+                  [disabled]="userAnswers[currentQuestionIndex] === -1">
+            {{currentQuestionIndex === questions.length - 1 ? 'Terminer' : 'Suivant'}}
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="quizCompleted" class="results-container">
+        <h2>Résultats du Quiz</h2>
+        <div class="score-display">
+          <span class="score-text">Votre score: {{score}}/{{questions.length}}</span>
+          <span class="percentage-text">{{(score/questions.length) * 100 | number:'1.0-0'}}%</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+<div class="cont"> <!-- Parent de .CybestLogik -->
+  <div class="CybestLogik">
+    <p>©2025 CybestLogik. Tous Droits Réservés</p>
+  </div>
+</div>

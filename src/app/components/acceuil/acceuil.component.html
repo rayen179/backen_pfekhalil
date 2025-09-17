@@ -1,0 +1,148 @@
+<app-header></app-header>
+<div class="dashboard-container">
+  
+  <div class="welcome-header">
+    <h1>Bonjour {{Loginuser}} , bienvenue sur l'espace Utilisateur</h1>
+    <p>Découvrez nos produits d'investissement sélectionnés pour optimiser votre patrimoine</p>
+  </div>
+  
+  <!-- Barre de recherche ajoutée ici -->
+  <div class="search-container">
+    <div class="search-bar">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="filterProducts()"
+        placeholder="Rechercher un produit par nom, description ou montant...">
+      <button class="clear-search" *ngIf="searchTerm" (click)="clearSearch()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="search-results-info" *ngIf="searchTerm">
+      <span>{{filteredProduits.length}} produit(s) trouvé(s)</span>
+    </div>
+  </div>
+
+
+
+  <div class="products-grid">
+    <!-- Affichage conditionnel selon qu'une recherche est active -->
+    <div *ngIf="searchTerm && filteredProduits.length === 0" class="no-results">
+      <mat-icon>search_off</mat-icon>
+      <h3>Aucun produit ne correspond à votre recherche</h3>
+      <p>Essayez avec d'autres termes ou <a (click)="clearSearch()">affichez tous les produits</a></p>
+    </div>
+
+    <!-- Investissement Immobilier -->
+    <div class="product-card" *ngFor="let p of (searchTerm ? filteredProduits : produits)">
+      <!-- Le reste du contenu de la carte produit reste inchangé -->
+      <div class="card-top">
+        <img [src]="'https://localhost:7004/Upload/' + p.image" class="card-img" >
+        <span class="card-badge" style="background:#e3eafc;color:#1565c0;">{{ p.nom }}</span>
+        <span class="card-views"><i class="material-icons">visibility</i>{{ getProduitViewCount(p.id) }}</span>
+      </div>
+      <div class="card-content">
+        <h3>{{ p.nom }}</h3>
+        <div class="card-amount" style="margin: 6px 0 10px 0; color:#1565c0;">
+          <i class="material-icons" style="font-size:18px; margin-right:6px;">groups</i>
+          <span>{{ getInvestorCount(p.id) }} investisseurs</span>
+        </div>
+        <p class="card-desc">{{ p.description }}</p>
+       
+        <div class="card-amount">
+          
+          <span class="amount">{{ p.montant }}DT</span>
+        </div>
+        <!-- Progress Section -->
+        <div class="progress-section">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="p.pourcentage"></div>
+          </div>
+          <span class="progress-text">{{ p.pourcentage }}%</span>
+        </div>
+        
+        <ul class="card-advantages">
+          <li>Date de debut : {{ p.dateDeDebut | date:'shortDate' }}</li>
+          
+          <li>jusqu'à : {{ p.dateDeFin | date:'shortDate' }}</li>
+          
+        </ul>
+        <p></p>
+        <p></p>
+        <button class="discover-btn" [disabled]="p.pourcentage == 100" (click)="goToProduitDetails(p)">Découvrir <i class="material-icons">bar_chart</i></button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Le reste du code reste inchangé -->
+  <div class="actions-grid">
+    <div class="action-card">
+      <div class="action-card-header">
+        <mat-icon>people</mat-icon>
+        <h2>Conseil Personnalisé</h2>
+      </div>
+      <p>Bénéficiez d'un accompagnement sur mesure avec nos conseillers experts</p>
+      <button mat-stroked-button class="action-button" (click)="navigateToExpert()">Prendre rendez-vous</button>
+    </div>
+
+    <div class="action-card">
+      <div class="action-card-header">
+        <mat-icon>calculate</mat-icon>
+        <h2>Simulateur d'Investissement</h2>
+      </div>
+      <p>Calculez le potentiel de vos investissements avec nos outils avancés</p>
+      <button mat-stroked-button class="action-button" (click)="navigateToCalcul()">Utiliser le simulateur</button>
+    </div>
+
+    <!-- Bouton flottant pour charger de l'argent -->
+    <div class="floating-add-money" *ngIf="isLoggedIn" (click)="openAddMoneyDialog()">
+      <mat-icon>account_balance_wallet</mat-icon>
+      <span class="tooltip">Charger votre argent</span>
+    </div>
+  </div>
+  <app-footer></app-footer>
+
+  <!-- Logo de message flottant -->
+  <div class="floating-message-logo" *ngIf="isLoggedIn" (click)="navigateToJoinRoom()">
+    <mat-icon>chat</mat-icon>
+  </div>
+
+  <!-- Logo de robot flottant -->
+  <div class="floating-robot-logo"  (click)="openGeminiChat()">
+    <mat-icon>smart_toy</mat-icon>
+  </div>
+
+  <!-- Panneau de chat Gemini intégré -->
+  <div *ngIf="isGeminiChatOpen" class="gemini-overlay" (click)="closeGeminiChat()"></div>
+  <section *ngIf="isGeminiChatOpen" class="gemini-dock">
+    <header class="gemini-dock-header">
+      <div class="title">
+        <mat-icon>smart_toy</mat-icon>
+        <span>Assistant IA Investissement</span>
+      </div>
+      <button class="dock-close" (click)="closeGeminiChat()" aria-label="Fermer">×</button>
+    </header>
+    
+    <!-- Chat avec service Gemini -->
+    <div class="simple-chat">
+      <div class="chat-messages" #chatMessages>
+        <div *ngFor="let message of chatHistory" class="message" [class.user-message]="message.isUser" [class.ai-message]="!message.isUser">
+          <div class="message-content">{{ message.text }}</div>
+        </div>
+      </div>
+      
+      <div class="chat-input">
+        <input 
+          type="text" 
+          [(ngModel)]="chatInput" 
+          placeholder="Posez votre question sur les investissements..."
+          (keyup.enter)="sendChatMessage()"
+          #messageInput>
+        <button (click)="sendChatMessage()" >
+          <mat-icon>send</mat-icon>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

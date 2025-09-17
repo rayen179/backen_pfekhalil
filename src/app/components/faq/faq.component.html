@@ -1,0 +1,48 @@
+<app-header></app-header>
+  
+<div class="dashboard-container">
+    <div class="faq-container">
+        <!-- Menu latéral 
+        <aside class="sidebar">
+        <div class="sidebar-title">
+            <span class="icon">📋</span>
+            Services Finlogik
+        </div>
+        <nav>
+            <button><span class="icon">📝</span>Créer un Investissement</button>
+            <button><span class="icon">📁</span>Gérer un Portefeuille</button>
+            <button><span class="icon">🔗</span>Analyser mes Gains</button>
+            <button><span class="icon">📊</span>Participer à un Placement</button>
+            <button><span class="icon">👤</span>Gérer mon Compte</button>
+            <button><span class="icon">🔒</span>Sécurité</button>
+        </nav>
+        </aside>-->
+    
+        <!-- Bloc principal FAQ -->
+        <main class="faq-main">
+        <div class="faq-header">
+            <h2>Questions Fréquemment Posées</h2>
+            <p>Trouvez toutes les réponses à vos questions sur nos services d'investissement</p>
+        </div>
+        <mat-accordion>
+            <mat-expansion-panel *ngFor="let item of faqList">
+            <mat-expansion-panel-header>
+                <span>{{item.question}}</span>
+            </mat-expansion-panel-header>
+            <p>{{item.answer}}</p>
+            </mat-expansion-panel>
+        </mat-accordion>
+        <div class="faq-contact">
+            <div class="faq-contact-content">
+            <span class="faq-contact-icon">❓</span>
+            <div>
+                <h3>Vous avez d'autres questions ?</h3>
+                <p>Notre équipe d'experts est là pour vous accompagner</p>
+                <button>Contacter un Expert</button>
+            </div>
+            </div>
+        </div>
+        </main>
+    </div>
+    <app-footer></app-footer>
+</div>

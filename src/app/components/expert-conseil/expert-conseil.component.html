@@ -1,0 +1,56 @@
+<app-header></app-header>
+
+<div class="produit-container">
+  <div class="expert-header">
+    <h2>Conseil Personnalisé avec nos Experts</h2>
+    <p>Nos conseillers certifiés vous accompagnent dans vos projets d'investissement avec une expertise reconnue.</p>
+    <div class="expert-stats">
+      <div>
+        <span class="icon">🎓</span>
+        <div>Certification AMF<br><span class="stat-desc">Tous nos conseillers</span></div>
+      </div>
+      <div>
+        <span class="icon">👥</span>
+        <div>2400+ Clients<br><span class="stat-desc">Satisfaits</span></div>
+      </div>
+      <div>
+        <span class="icon">⭐</span>
+        <div>4.8/5<br><span class="stat-desc">Satisfaction moyenne</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des experts juridiques sous forme de cartes -->
+  <div class="expert-cards">
+    <div class="expert-card" *ngFor="let e of experts">
+      <div class="expert-card-header">
+        <img src="https://randomuser.me/api/portraits/lego/1.jpg" alt="{{ e.nom }}" class="expert-avatar">
+        <div>
+          <strong>{{ e.nom }}</strong>
+          <div class="expert-role">{{ e.specialite }}</div>
+          <div class="expert-badge">{{ e.nombre_experience }} ans d'expérience</div>
+        </div>
+      </div>
+      <div class="expert-rating">
+        <span>⭐⭐⭐⭐⭐</span> 4.8 (127 avis)
+      </div>
+      <div class="expert-desc">{{ e.desciption || 'Expert en investissement avec une longue expérience.' }}</div>
+      <div class="expert-info">
+        <div>📞 {{ e.telephone || 'Non renseigné' }}</div>
+        <div>✉️ {{ e.email || 'Non renseigné' }}</div>
+      </div>
+    
+      <button class="expert-btn">Prendre rendez-vous</button>
+    </div>
+  </div>
+
+  <div class="expert-footer">
+    <h3>Consultation Gratuite</h3>
+    <p>Premier rendez-vous d'évaluation offert pour tous nos nouveaux clients</p>
+    <div class="expert-dispo">
+      Disponibilité : Lundi au Vendredi de 9h à 18h - Samedi de 9h à 12h
+    </div>
+  </div>
+  
+  <app-footer></app-footer>                                             
+</div>

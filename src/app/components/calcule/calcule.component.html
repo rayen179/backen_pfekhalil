@@ -1,0 +1,99 @@
+<app-header></app-header>
+<div class="dashboard-container">
+    <div class="simulator-container">
+    <div class="simulator-header">
+        <h2>Calculez le Potentiel de vos Investissements</h2>
+        <p>Utilisez notre simulateur pour prévoir vos gains et optimiser votre stratégie d'investissement.</p>
+    </div>
+    <div class="simulator-main">
+        <div class="simulator-left">
+        <div class="simulator-section">
+            <h3>Paramètres de Simulation</h3>
+            <div class="form-group">
+            <label>Montant Initial</label>
+            <input type="range" min="1000" max="100000" step="1000" [(ngModel)]="montantInitial">
+            <div class="slider-values">
+                <span>1 000€</span><span>10 000€</span><span>100 000€</span>
+            </div>
+            <div class="slider-value">{{ montantInitial | number }} €</div>
+            </div>
+            <div class="form-group">
+            <label>Versement Mensuel</label>
+            <input type="range" min="0" max="2000" step="10" [(ngModel)]="versementMensuel">
+            <div class="slider-values">
+                <span>0€</span><span>500€</span><span>2 000€</span>
+            </div>
+            <div class="slider-value">{{ versementMensuel | number }} €</div>
+            </div>
+            <div class="form-group">
+            <label>Durée d'Investissement</label>
+            <input type="range" min="1" max="30" step="1" [(ngModel)]="duree">
+            <div class="slider-values">
+                <span>1 an</span><span>5 ans</span><span>30 ans</span>
+            </div>
+            <div class="slider-value">{{ duree }} ans</div>
+            </div>
+            <div class="form-group">
+            <label>Type d'Investissement</label>
+            <div class="investment-types">
+                <button *ngFor="let type of typesInvestissement" [class.selected]="type.nom === typeSelectionne.nom" (click)="selectType(type)">
+                {{ type.nom }}<br><span>{{ type.taux }}%/an</span>
+                </button>
+            </div>
+            </div>
+        </div>
+        </div>
+        <div class="simulator-right">
+        <div class="simulator-section">
+            <h3>Prévisions de Gains</h3>
+            <p class="subtitle">Basé sur un rendement annuel moyen de {{ typeSelectionne.taux }}%</p>
+            <div class="gain-summary">
+            <div class="gain-final">
+                <span>Capital Final</span>
+                <h2>{{ capitalFinal | number:'1.0-2' }}€</h2>
+            </div>
+            <div class="gain-details">
+                <div>
+                <span>Total Versé</span>
+                <p>{{ totalVerse | number:'1.0-0' }}€</p>
+                </div>
+                <div>
+                <span>Plus-Value</span>
+                <p class="plus-value">+{{ plusValue | number:'1.0-2' }}€</p>
+                </div>
+            </div>
+            </div>
+            <div class="gain-rendement">
+            <span>Rendement Total</span>
+            <span class="gain-rendement-value">{{ rendementTotal }}</span>
+            </div>
+        </div>
+        <div class="simulator-section">
+            <h3>Répartition du Capital</h3>
+            <div class="repartition-row">
+            <span>Capital Initial</span>
+            <span>{{ montantInitial | number:'1.0-0' }}€</span>
+            </div>
+            <div class="repartition-row">
+            <span>Versements Mensuels</span>
+            <span>{{ totalVerse - montantInitial | number:'1.0-0' }}€</span>
+            </div>
+            <div class="repartition-row plus-value-row">
+            <span>Plus-Values</span>
+            <span class="plus-value">+{{ plusValue | number:'1.0-2' }}€</span>
+            </div>
+        </div>
+        <div class="simulator-section actions">
+            <h3>Prêt à investir ?</h3>
+            <button class="expert-btn">Prendre rendez-vous avec un expert</button>
+            <button class="produits-btn" (click)="acceuil()">Découvrir nos produits d'investissement</button>
+        </div>
+        </div>
+    </div>
+    <div class="simulator-warning">
+        <span class="warning-title">&#9888; Avertissement :</span>
+        <span>Cette simulation est basée sur des hypothèses de rendement et ne constitue pas une garantie de performance. Les rendements passés ne préjugent pas des rendements futurs. Tout investissement comporte des risques de perte en capital.</span>
+    </div>
+    <app-footer></app-footer>
+    </div>
+</div>

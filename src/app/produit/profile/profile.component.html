@@ -1,0 +1,180 @@
+<app-header></app-header>
+<div class="dashboard-container">
+  <div class="profile-container">
+    <!-- Top Header Section -->
+    <div class="profile-header">
+      <div class="user-info">
+        <div class="avatar-container">
+          <div class="avatar">JD</div>
+          <div class="camera-icon" (click)="changeProfilePicture()">
+            <mat-icon>camera_alt</mat-icon>
+          </div>
+        </div>
+        <div class="user-details">
+          <div class="name-badge">
+            <h1>{{Loginusername }}</h1>
+            <div class="badge">
+              <mat-icon>star</mat-icon>
+              <span>{{ user.badge }}</span>
+            </div>
+          </div>
+          <p class="email">{{ Loginuseremail }}</p>
+          <p class="membership">Membre depuis {{ user.membership }}</p>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Gold Points Card -->
+    <div class="gold-points-card">
+      <div class="gold-icon">G</div>
+      <div class="points-info">
+        <p class="points-label">Points Gold Totaux</p>
+        <h2 class="points-value">{{ userBalance }} Gold</h2>
+      </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="statistics">
+      <div class="stat-item">
+        <mat-icon class="stat-icon positive">trending_up</mat-icon>
+        <span class="stat-text positive">{{ user.monthlyGrowth }}</span>
+      </div>
+      <div class="stat-item">
+        <mat-icon class="stat-icon gold">emoji_events</mat-icon>
+        <span class="stat-text">{{ user.ranking }}</span>
+      </div>
+      <div class="stat-item">
+        <mat-icon class="stat-icon positive">euro_symbol</mat-icon>
+        <span class="stat-text positive">Gain Net: €{{ user.gainNet.toLocaleString() }}</span>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+      <div class="nav-item" 
+          *ngFor="let item of navigationItems" 
+          [class.active]="item.active"
+          (click)="navigateToSection(item.name)">
+        <mat-icon>{{ item.icon }}</mat-icon>
+        <span>{{ item.name }}</span>
+      </div>
+    </div>
+
+    <!-- Dynamic Content Section -->
+    <div class="dynamic-content">
+      
+      <!-- Portfolio Section -->
+      <div *ngIf="currentSection === 'portfolio'" class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <mat-icon>work</mat-icon>
+            <h3>Portfolio</h3>
+          </div>
+        </div>
+        
+        <div class="portfolio-list">
+          <div class="investment-card" *ngFor="let investment of getPortfolioContent().investments">
+            <div class="investment-info">
+              <h4 class="investment-name">{{ investment.name }}</h4>
+              <p class="investment-amount">{{ investment.amount }}</p>
+            </div>
+            <div class="investment-status">
+              <span class="return-rate positive">{{ investment.return }}</span>
+              <span class="status-badge" [class]="investment.status">{{ investment.status }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions Section -->
+      <div *ngIf="currentSection === 'actions'" class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <mat-icon>flash_on</mat-icon>
+            <h3>Actions</h3>
+          </div>
+        </div>
+        
+        <div class="actions-list">
+          <div class="action-card" *ngFor="let action of getActionsContent().actions">
+            <div class="action-icon">
+              <mat-icon>swap_horiz</mat-icon>
+            </div>
+            <div class="action-info">
+              <h4 class="action-type">{{ action.type }}</h4>
+              <p class="action-description">{{ action.description }}</p>
+              <span class="action-date">{{ action.date }}</span>
+            </div>
+            <div class="action-amount" [class]="action.amount.includes('+') ? 'positive' : 'negative'">
+              {{ action.amount }}
+            </div>
+            <div class="action-gain" *ngIf="action.gainNet">
+              <span class="gain-label">Gain:</span>
+              <span class="gain-amount positive">€{{ action.gainNet.toLocaleString() }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Section -->
+      <div *ngIf="currentSection === 'profile'">
+        <!-- Personal Information Section -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title">
+              <mat-icon>person</mat-icon>
+              <h3>Informations Personnelles</h3>
+            </div>
+            <button class="edit-btn" (click)="editPersonalInfo()">
+              <mat-icon>edit</mat-icon>
+              Modifier
+            </button>
+          </div>
+          
+          <div class="info-grid">
+            <div class="info-column">
+              <div class="form-group">
+                <label>Nom complet</label>
+                <input type="text" [value]="user.name" readonly>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" [value]="user.email" readonly>
+              </div>
+              <div class="form-group">
+                <label>Téléphone</label>
+                <input type="tel" [value]="user.phone" readonly>
+              </div>
+            </div>
+            <div class="info-column">
+              <div class="form-group">
+                <label>Biographie</label>
+                <textarea readonly>{{ user.biography }}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gold Points System Section -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title">
+              <mat-icon>monetization_on</mat-icon>
+              <h3>Système de Points Gold</h3>
+            </div>
+          </div>
+          
+          <div class="points-grid">
+            <div class="point-card" *ngFor="let point of goldPointsSystem">
+              <h4 class="point-value" [class]="point.color">{{ point.value }}</h4>
+              <p class="point-description">{{ point.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

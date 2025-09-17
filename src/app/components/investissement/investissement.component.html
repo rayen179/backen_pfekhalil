@@ -1,0 +1,179 @@
+<app-header></app-header>
+<div class="container">
+  <h2>Gestion des Investissements</h2>
+
+  <div class="alerts">
+    <div class="alert alert-error" *ngIf="errorMessage()">
+      {{ errorMessage() }}
+      <button *ngIf="connectionError()" mat-button color="accent" (click)="retryConnection()" class="retry-btn">
+        <mat-icon>refresh</mat-icon> Réessayer
+      </button>
+    </div>
+    <div class="alert alert-success" *ngIf="successMessage()">{{ successMessage() }}</div>
+  </div>
+
+  <div class="grid">
+  <!--<mat-card class="card">
+      <h3>Créer un investissement</h3>
+      <form [formGroup]="createForm" (ngSubmit)="createInvestissement()" class="form">
+        <mat-form-field appearance="outline">
+          <mat-label>ID Employé</mat-label>
+          <input matInput type="number" formControlName="employeeId" placeholder="Ex: 1" />
+          <mat-error *ngIf="createForm.get('employeeId')?.hasError('required')">Requis</mat-error>
+          <mat-error *ngIf="createForm.get('employeeId')?.hasError('min')">Doit être > 0</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>ID Produit</mat-label>
+          <input matInput type="number" formControlName="produitId" placeholder="Ex: 10" />
+          <mat-error *ngIf="createForm.get('produitId')?.hasError('required')">Requis</mat-error>
+          <mat-error *ngIf="createForm.get('produitId')?.hasError('min')">Doit être > 0</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Montant investi</mat-label>
+          <input matInput type="number" formControlName="montantInvesti" placeholder="Ex: 1000" />
+          <mat-error *ngIf="createForm.get('montantInvesti')?.hasError('required')">Requis</mat-error>
+          <mat-error *ngIf="createForm.get('montantInvesti')?.hasError('min')">Doit être > 0</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="loading()">Créer</button>
+      </form>
+    </mat-card>-->
+
+    <mat-card class="card">
+      <h3>Recherche par employé</h3>
+      <form [formGroup]="searchForm" (ngSubmit)="searchByEmployee()" class="form-inline">
+        <mat-form-field appearance="outline">
+          <mat-label>ID Employé</mat-label>
+          <input matInput type="number" formControlName="employeeId" placeholder="Ex: 1" />
+        </mat-form-field>
+        <button mat-stroked-button color="accent" type="submit" [disabled]="loading()">Rechercher</button>
+        <button mat-button type="button" (click)="resetSearch()">Réinitialiser</button>
+      </form>
+    </mat-card>
+
+    <mat-card class="card">
+      <h3>Distribuer les gains d'un produit</h3>
+      <form [formGroup]="distribuerForm" (ngSubmit)="distribuerGains()" class="form">
+        <mat-form-field appearance="outline">
+          <mat-label>ID Produit</mat-label>
+          <input matInput type="number" formControlName="produitId" placeholder="Ex: 10" />
+          <mat-error *ngIf="distribuerForm.get('produitId')?.hasError('required')">Requis</mat-error>
+          <mat-error *ngIf="distribuerForm.get('produitId')?.hasError('min')">Doit être > 0</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Montant de vente réelle</mat-label>
+          <input matInput type="number" formControlName="montantVenteReelle" placeholder="Ex: 5000" />
+          <mat-error *ngIf="distribuerForm.get('montantVenteReelle')?.hasError('required')">Requis</mat-error>
+          <mat-error *ngIf="distribuerForm.get('montantVenteReelle')?.hasError('min')">Doit être > 0</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="loading()">Distribuer</button>
+      </form>
+
+      <div class="table-wrapper" *ngIf="distributionResults() as results">
+        <h4>Résultats de distribution</h4>
+        <table mat-table [dataSource]="results" class="mat-elevation-z1 full">
+          <ng-container matColumnDef="employeeId">
+            <th mat-header-cell *matHeaderCellDef>Employé ID</th>
+            <td mat-cell *matCellDef="let e">{{ e.employeeId }}</td>
+          </ng-container>
+          <ng-container matColumnDef="employeeName">
+            <th mat-header-cell *matHeaderCellDef>Nom</th>
+            <td mat-cell *matCellDef="let e">{{ e.employeeName }}</td>
+          </ng-container>
+          <ng-container matColumnDef="montantInvesti">
+            <th mat-header-cell *matHeaderCellDef>Montant investi</th>
+            <td mat-cell *matCellDef="let e">{{ e.montantInvesti | number:'1.0-2' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="retourBrut">
+            <th mat-header-cell *matHeaderCellDef>Retour brut</th>
+            <td mat-cell *matCellDef="let e">{{ e.retourBrut | number:'1.0-2' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="commissionAdmin">
+            <th mat-header-cell *matHeaderCellDef>Commission</th>
+            <td mat-cell *matCellDef="let e">{{ e.commissionAdmin | number:'1.0-2' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="gainAjouteNet">
+            <th mat-header-cell *matHeaderCellDef>Gain net</th>
+            <td mat-cell *matCellDef="let e">{{ e.gainAjouteNet | number:'1.0-2' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="nouveauSoldePoints">
+            <th mat-header-cell *matHeaderCellDef>Nouveau solde</th>
+            <td mat-cell *matCellDef="let e">{{ e.nouveauSoldePoints | number:'1.0-2' }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['employeeId','employeeName','montantInvesti','retourBrut','commissionAdmin','gainAjouteNet','nouveauSoldePoints']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['employeeId','employeeName','montantInvesti','retourBrut','commissionAdmin','gainAjouteNet','nouveauSoldePoints'];"></tr>
+        </table>
+      </div>
+    </mat-card>
+  </div>
+
+  <mat-card class="card">
+    <h3>Liste des investissements</h3>
+    <div class="table-wrapper">
+      <div *ngIf="loading()" class="loading-indicator">
+        <mat-icon>hourglass_empty</mat-icon>
+        <span>Chargement...</span>
+      </div>
+      <table mat-table [dataSource]="investissements()" class="mat-elevation-z1 full" *ngIf="!loading()">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>Id Produit</th>
+          <td mat-cell *matCellDef="let i">{{ i.id }}</td>
+        </ng-container>
+      
+        <ng-container matColumnDef="nameEmployee">
+          <th mat-header-cell *matHeaderCellDef>Employé</th>
+          <td mat-cell *matCellDef="let i">{{ i.nameEmployee  }}</td>
+          
+        </ng-container>
+        <ng-container matColumnDef="nameProduit">
+          <th mat-header-cell *matHeaderCellDef>Produit</th>
+          <td mat-cell *matCellDef="let i">{{ i.nameProduit || i.produitId }}</td>
+        </ng-container>
+        <ng-container matColumnDef="produitId">
+          <th mat-header-cell *matHeaderCellDef>ID Produit</th>
+          <td mat-cell *matCellDef="let i">{{ i.produitId }}</td>
+        </ng-container>
+        <ng-container matColumnDef="montantInvesti">
+          <th mat-header-cell *matHeaderCellDef>Montant Investi</th>
+          <td mat-cell *matCellDef="let i">{{ i.montantInvesti | number:'1.0-2' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="dateInvestissement">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let i">{{ i.dateInvestissement | date:'short' }}</td>
+        </ng-container>
+        <ng-container *ngIf="filteredByEmployee()" matColumnDef="pourcentageDuProduit">
+          <th mat-header-cell *matHeaderCellDef>% Produit</th>
+          <td mat-cell *matCellDef="let i">{{ i.pourcentageDuProduit | number:'1.0-2' }}</td>
+        </ng-container>
+        <ng-container *ngIf="filteredByEmployee()" matColumnDef="gainAjouteNet">
+          <th mat-header-cell *matHeaderCellDef>Gain Net</th>
+          <td mat-cell *matCellDef="let i">{{ i.gainAjouteNet == null ? '-' : (i.gainAjouteNet | number:'1.0-2') }}</td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let i">
+            <button mat-icon-button color="warn" (click)="confirmAndDelete(i.id)" [disabled]="loading()" title="Supprimer">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns();"></tr>
+      </table>
+      
+      <div *ngIf="!loading() && investissements().length === 0" class="no-data">
+        <mat-icon>info</mat-icon>
+        <span>Aucun investissement trouvé</span>
+      </div>
+    </div>
+  </mat-card>
+
+</div>
+
+

@@ -1,0 +1,47 @@
+<div class="menu-header">
+  <div class="banner"></div>
+  <button class="admin-panel-button" (click)="navigateToMenu()">
+    <mat-icon>home</mat-icon>
+    <span>Espace Admin  </span>
+  </button>
+  <button class="logout-button" id="signout" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Déconnexion</span>
+  </button>
+</div>
+@if(questionList && questionList.length>0){
+
+  <div class="button-container">
+    <button mat-raised-button color="primary" (click)="openCreateDialog()">Ajouter  Question</button>
+  </div>
+
+  <table mat-table [dataSource]="questionList">
+    <!-- Name Column -->
+    <ng-container matColumnDef="id">  
+      <th mat-header-cell *matHeaderCellDef>Id</th>
+      <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+    </ng-container>
+    <ng-container matColumnDef="text">
+      <th mat-header-cell *matHeaderCellDef>Text</th>
+      <td mat-cell *matCellDef="let element">{{ element.text }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="action">
+      <th mat-header-cell *matHeaderCellDef>Action</th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-raised-button color="primary" (click)="navigateToEdit(element.id)" class="mr-4">Modifier</button>
+        
+        <button mat-raised-button color="warn" (click)="deleteQuestion(element.id)">supprimer</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+}
+
+<div class="cont"> <!-- Parent de .CybestLogik -->
+  <div class="CybestLogik">
+    <p>©2025 Finlogik. Tous Droits Réservés</p>
+  </div>
+</div>  

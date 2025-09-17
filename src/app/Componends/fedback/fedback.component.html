@@ -1,0 +1,61 @@
+<div class="menu-header">
+  <div class="bannerr"></div>
+  <button class="admin-panel-button" (click)="navigateToAdmin()">
+    <mat-icon>admin_panel_settings</mat-icon>
+    <span>Espace Admin</span>
+  </button>
+  <button class="logout-button" id="signout" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Déconnexion</span>
+  </button>
+</div>
+
+<div class="html">
+  <div class="body">
+    <div class="testbox">
+      <form [formGroup]="reponseForm" (ngSubmit)="OnSubmit()">
+        <div class="banner"></div>
+
+        <div class="item">
+   
+          <label for="name">Name</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            placeholder="Name"
+            formControlName="name"
+          />
+        </div>
+
+        <div class="item">
+          <label for="email">Email</label>
+          <input
+            type="text"
+            name="email"
+            id="email"
+            placeholder="email"
+            formControlName="email"/>
+        </div>
+
+        <div formArrayName="responses" *ngFor="let response of responses.controls; let i = index">
+          <div [formGroupName]="i">
+            <label>{{ questions[i].text }}</label>
+            <textarea type="text" formControlName="response" placeholder="Your response" ></textarea>
+          </div>
+        </div>
+
+
+
+        <div class="btn-block">
+          <button type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="cont"> <!-- Parent de .CybestLogik -->
+  <div class="CybestLogik">
+    <p>©2025 Finlogik. Tous Droits Réservés</p>
+  </div>
+</div>

@@ -1,0 +1,230 @@
+.banner {
+  position: relative;
+  background-image: url('../../../assets/logo.png');
+  background-size: contain; /* Changez 'cover' en 'contain' pour éviter l'étirement */
+  background-repeat: no-repeat; /* Empêche la répétition de l'image */
+  background-color: #ffffff; /* Ajoutez un fond uni si nécessaire */
+  color: #ff0000c7;
+  display: flex;
+  justify-content: flex-start; /* Alignement à gauche pour le logo */
+  min-height: 80px; /* Hauteur minimale pour la bannière */
+  width: 100%; /* Largeur adaptative */
+}
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 12px 32px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  margin-bottom: 24px;
+}
+
+.admin-panel-button, .logout-button {
+  display: flex;
+  align-items: center;
+  background-color: #4285F4;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.3s;
+  margin-right: 10px;
+}
+.logout-button {
+  background-color: transparent;
+  color: #444;
+  border: none;
+  margin-right: 0;
+}
+.admin-panel-button mat-icon, .logout-button mat-icon {
+  margin-right: 8px;
+  font-size: 20px;
+}
+.admin-panel-button:hover {
+  background-color: #3367d6;
+}
+.logout-button:hover {
+  color: #f77f7f;
+  background: #f0f4fa;
+}
+
+.cont {
+  display: flex;
+  justify-content: center;
+  padding: 5px;
+  margin: 450px;
+}
+
+.CybestLogik {
+  text-align: center;
+}
+
+/* Animation de fond */
+.answer-list-container {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #f5f7fa, #e4e8f0, #d8e1e8, #ebf0f5);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  padding: 20px;
+  font-family: 'Roboto', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Conteneur du tableau */
+.answer-table-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Style du tableau */
+.mat-table {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-top: 20px;
+}
+
+/* En-têtes de colonnes */
+.mat-header-cell {
+  background-color: #3f51b5;
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 12px 16px;
+}
+
+/* Cellules du tableau */
+.mat-cell {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Lignes alternées */
+.mat-row:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+/* Effet de survol */
+.mat-row:hover {
+  background-color: #e8eaf6;
+  transition: background-color 0.3s ease;
+}
+
+/* Colonne Response - style spécial */
+.mat-column-response {
+  max-width: 300px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Bouton Delete */
+.mat-raised-button[color="warn"] {
+  background-color: #f44336;
+  padding: 8px 16px;
+  border-radius: 4px;
+  color: white;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.mat-raised-button[color="warn"]:hover {
+  background-color: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.mat-raised-button[color="warn"]:active {
+  transform: translateY(0);
+}
+
+/* Effet Ripple pour les boutons */
+.mat-raised-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+.mat-raised-button:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .answer-table-wrapper {
+    padding: 20px;
+  }
+
+  .mat-header-cell, .mat-cell {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .answer-table-wrapper {
+    padding: 15px;
+    margin: 10px;
+  }
+
+  .mat-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .mat-column-response {
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mat-header-cell, .mat-cell {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .mat-raised-button[color="warn"] {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

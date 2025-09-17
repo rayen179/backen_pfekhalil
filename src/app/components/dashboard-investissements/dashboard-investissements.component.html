@@ -1,0 +1,94 @@
+<app-header></app-header>
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>Analyse des Investissements</h1>
+    <p>Suivez vos performances et analysez vos investissements</p>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters-section">
+    <div class="flex flex-wrap gap-3 items-center justify-between">
+      <select id="period-select" class="border rounded-lg px-3 py-2">
+        
+        
+        <option value="month" selected>Mois</option>
+        
+      </select>
+      <div class="flex gap-2">
+        <input type="date" id="start-date" class="border rounded-lg px-3 py-2">
+        <input type="date" id="end-date" class="border rounded-lg px-3 py-2">
+        <button (click)="applyFilters()" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Appliquer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Investissements totaux</h3>
+      <div class="stat-value">{{totalInvestissements}}</div>
+    </div>
+    <div class="stat-card">
+      <h3>Montant total</h3>
+      <div class="stat-value">{{formatAmount(montantTotal)}}</div>
+    </div>
+    <div class="stat-card">
+      <h3>Nouveaux investisseurs</h3>
+      <div class="stat-value">{{nouveauxInvestisseurs}}</div>
+    </div>
+    <div class="stat-card">
+      <h3>Investissement moyen</h3>
+      <div class="stat-value">{{formatAmount(investissementMoyen)}}</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Volume des investissements</h3>
+      <div class="chart-container">
+        <canvas id="investmentChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Répartition par type</h3>
+      <div class="chart-container">
+        <canvas id="typeChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-section">
+    <h3>Derniers investissements</h3>
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom du Produit</th>
+          <th>Description</th>
+          <th>Montant</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+              <tbody>
+          <tr *ngFor="let investissement of recentInvestissements" >
+            <td>#INV-{{investissement.id}}</td>
+            <td>{{investissement.nameEmployee || 'N/A'}}</td>
+            <td>{{investissement.nameProduit || 'N/A'}}</td>
+            <td>{{formatAmount(investissement.montantInvesti)}}</td>
+            <td>{{formatDate(investissement.dateInvestissement)}}</td>
+
+            
+          </tr>
+          <tr *ngIf="recentInvestissements.length === 0">
+            <td colspan="6" class="text-center py-4 text-gray-500">
+              Aucun investissement trouvé
+            </td>
+          </tr>
+        </tbody>
+    </table>
+  </div>
+  <app-footer></app-footer>
+</div>

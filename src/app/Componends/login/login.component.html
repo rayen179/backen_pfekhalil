@@ -1,0 +1,82 @@
+<div class="menu-header">
+  <div class="banner" routerLink="/"></div>
+</div>
+
+<div class="login-container">
+  <div class="login-form">
+    <h1>Connexion</h1>
+    <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur :</label>
+        <input
+          type="text"
+          id="username"
+          formControlName="name"
+          placeholder="Votre nom d'utilisateur"
+          required
+          [class.error-input]="employeeForm.get('name')?.invalid && (employeeForm.get('name')?.dirty || employeeForm.get('name')?.touched)"
+        />
+        <div class="error-container" *ngIf="employeeForm.get('name')?.invalid && (employeeForm.get('name')?.dirty || employeeForm.get('name')?.touched)">
+          <small class="error">Le nom est requis.</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="userEmail">Email :</label>
+        <input
+          type="email"
+          id="userEmail"
+          formControlName="email"
+          placeholder="Votre email"
+          required
+          [class.error-input]="employeeForm.get('email')?.invalid && (employeeForm.get('email')?.dirty || employeeForm.get('email')?.touched)"
+        />
+        <div class="error-container" *ngIf="employeeForm.get('email')?.invalid && (employeeForm.get('email')?.dirty || employeeForm.get('email')?.touched)">
+          <small class="error" *ngIf="employeeForm.get('email')?.errors?.['required']">L'email est obligatoire.</small>
+          <small class="error" *ngIf="employeeForm.get('email')?.errors?.['email']">L'email n'est pas valide.</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="userPassword">Mot de passe :</label>
+        <input
+          type="password"
+          id="userPassword"
+          formControlName="password"
+          placeholder="Votre mot de passe"
+          required
+          [class.error-input]="employeeForm.get('password')?.invalid && (employeeForm.get('password')?.dirty || employeeForm.get('password')?.touched)"
+        />
+        <div class="error-container" *ngIf="employeeForm.get('password')?.invalid && (employeeForm.get('password')?.dirty || employeeForm.get('password')?.touched)">
+          <small class="error">Le mot de passe est obligatoire.</small>
+        </div>
+      </div>
+
+      <div class="form-group recaptcha-container">
+        <re-captcha
+          formControlName="recaptcha"
+          (resolved)="resolved($event)"
+          siteKey="6Le1qWYqAAAAAOd9d68mJTxm3OaCa0I6t1_dvila"
+        ></re-captcha>
+        <div class="error-container" *ngIf="showRecaptchaError">
+          <small class="error">Veuillez compléter le reCAPTCHA.</small>
+        </div>
+      </div>
+
+      <div class="form-links">
+        <p>
+          Je veux <a routerLink="/signup" class="link">Créer un compte</a> ou
+          <a routerLink="/forgot-password" class="link">Mot de passe oublié</a>
+        </p>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="employeeForm.invalid">
+        Se connecter
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="footer">
+  <p>©2025 InvestiTounsi. Tous Droits Réservés</p>
+</div>

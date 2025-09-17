@@ -1,0 +1,183 @@
+<div class="menu-header">
+  <div class="banner" (click)="menuadmin()"></div>
+  <button class="logout-button" (click)="navigateToFAQ()">
+    <span>FAQ</span>
+  </button>
+  
+  <button class="logout-button" (click)="Contact()">
+      <span>Contact</span>
+  </button>
+  <button class="logout-button"  (click)="produitaimer()">
+    <mat-icon>bookmark</mat-icon>
+    <span>Favori</span>
+  </button>
+  <button class="logout-button"  (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Déconnexion</span>
+  </button>
+ 
+</div>
+<!-- Administration des Produits -->
+<div class="admin-container">
+  <!-- Header Section -->
+  <div class="admin-header">
+    <div class="header-content">
+      <h1 class="header-title">Administration des Produits</h1>
+      <p class="header-subtitle">Validation des nouveaux projets d'investissement</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="content-header">
+      <h2 class="section-title">Produits en attente de validation</h2>
+      <p class="section-subtitle">{{ produits.length }} projets en attente</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="produits.length === 0" class="empty-state">
+      <div class="empty-icon">📋</div>
+      <h3>Aucun produit en attente</h3>
+      <p>Tous les produits ont été traités</p>
+    </div>
+
+    <!-- Projects Grid -->
+    <div *ngIf="produits.length > 0" class="projects-grid">
+      <div *ngFor="let product of produits" class="project-card">
+        <!-- Project Images -->
+        <div class="project-images">
+          <div class="image-container">
+            <img [src]="'https://localhost:7004/Upload/' + product.image" class="project-image" alt="{{ product.nom }}">
+            <div class="image-overlay">
+              <button class="zoom-button" (click)="openImageModal('https://localhost:7004/Upload/' + product.image, product.nom)">
+                <mat-icon>zoom_in</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="project-images">
+          <div class="image-container">
+            <div class="pdf-preview">
+              <mat-icon class="pdf-icon">picture_as_pdf</mat-icon>
+              <span class="pdf-label">Fichier</span>
+            </div>
+            <div class="image-overlay">
+              <button class="zoom-button" (click)="openPdfModal('https://localhost:7004/cin/' + product.cin, 'CIN - ' + product.nom)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Project Content -->
+        <div class="project-content">
+          <!-- Tags -->
+          <div class="project-tags">
+            <span class="tag tag-category">{{ product.nom }}</span>
+            
+          </div>
+
+          <!-- Project Title 
+          <h3 class="project-title">{{ product.nom }}</h3>
+
+           Project Description -->
+          <p class="project-description">{{ product.description }}</p>
+
+          <!-- Metrics Row -->
+          <div class="metrics-row">
+            <div class="metric">
+              <mat-icon class="metric-icon">trending_up</mat-icon>
+              <div class="metric-content">
+                <span class="metric-label">Montant</span>
+                <span class="metric-value">{{ product.montant }} DT</span>
+              </div>
+            </div>
+            <div class="metric">
+              <mat-icon class="metric-icon">access_time</mat-icon>
+              <div class="metric-content">
+                <span class="metric-label">Status</span>
+                <span class="metric-value">{{ product.status }}</span>
+              </div>
+            </div>
+            <div class="metric">
+              <mat-icon class="metric-icon">schedule</mat-icon>
+              <div class="metric-content">
+                <span class="metric-label">Jours restants</span>
+                <span class="metric-value">{{ product.dateDeDebut }}</span>
+                <span class="metric-value">{{ product.dateDeFin }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Section -->
+          <div class="progress-section">
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="product.pourcentage"></div>
+            </div>
+            <span class="progress-text">{{ product.pourcentage }}%</span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button (click)="approveProduct(product.id)" class="btn btn-approve">
+              <mat-icon>check</mat-icon>
+              Accepter
+            </button>
+            <button (click)="rejectProduct(product.id)" class="btn btn-reject">
+              <mat-icon>close</mat-icon>
+              Rejeter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+</div>
+
+<!-- Image Modal -->
+<div *ngIf="showImageModal" class="image-modal" (click)="closeImageModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closeImageModal()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <img [src]="modalImageSrc" [alt]="modalImageAlt" class="modal-image">
+    <div class="modal-caption">{{ modalImageAlt }}</div>
+  </div>
+</div>
+
+<!-- PDF Modal -->
+<div *ngIf="showPdfModal" class="pdf-modal" (click)="closePdfModal()">
+  <div class="pdf-modal-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closePdfModal()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <div class="pdf-header">
+      <h3>{{ modalPdfTitle }}</h3>
+      <div class="pdf-actions">
+        <button class="download-btn" (click)="downloadPdf(modalPdfSrc, modalPdfTitle)">
+          <mat-icon>download</mat-icon>
+          Télécharger
+        </button>
+      </div>
+    </div>
+    <div class="pdf-container">
+      <iframe [src]="modalPdfSrc | safe" class="pdf-iframe" frameborder="0" (load)="onPdfLoad()" (error)="onPdfError()"></iframe>
+      <div *ngIf="pdfLoading" class="pdf-loading">
+        <mat-icon class="loading-icon">hourglass_empty</mat-icon>
+        <p>Chargement du PDF...</p>
+      </div>
+      <div *ngIf="pdfError" class="pdf-error">
+        <mat-icon class="error-icon">error</mat-icon>
+        <p>Impossible de charger le PDF</p>
+        <button class="retry-btn" (click)="retryPdfLoad()">Réessayer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-bottom">
+  ©2025 Investi Tounsi. Tous Droits Réservés
+</div>

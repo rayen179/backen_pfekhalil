@@ -1,0 +1,53 @@
+
+<div class="background-animation">
+  <!-- Hero Header -->
+  
+  <!-- Main Layout -->
+  <div class="content-grid">
+    <!-- Left Column: Title + Chat Section -->
+    <div class="left-col">
+      <div class="section-intro">
+        <h3>Chat avec l'Assistant</h3>
+        <p class="section-sub">Commencez une conversation avec notre IA spécialisée en investissement</p>
+      </div>
+      <section class="chat-card">
+      <div class="chat-card-header">
+        <div class="assistant-info">
+          <div class="assistant-avatar">💬</div>
+          <div>
+            <div class="assistant-name">Assistant IA Investissement</div>
+            <div class="assistant-status">En ligne • Prêt à vous aider</div>
+          </div>
+        </div>
+        <div class="chat-actions">
+          <button class="icon-btn" type="button" aria-label="Paramètres">⋮</button>
+        </div>
+      </div>
+
+      <div class="chat-history">
+        <div *ngFor="let message of chathistory" class="message-row" [class.ai-row]="!message.isUser" [class.user-row]="message.isUser">
+          <div class="avatar" [class.bot-avatar]="!message.isUser" [class.user-avatar]="message.isUser">{{ !message.isUser ? '🤖' : '👤' }}</div>
+          <div class="message" [class.ai-message]="!message.isUser">
+            <div class="message-content">{{ message.message }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-container">
+        <input
+          type="text"
+          [(ngModel)]="prompt"
+          placeholder="Posez votre question sur les investissements..."
+          (keyup.enter)="sendData()"
+        >
+        <button (click)="sendData()" [disabled]="!prompt || !prompt.trim().length">
+          <span>Envoyer</span>
+        </button>
+      </div>
+      <div class="input-hint">Appuyez sur Entrée pour envoyer</div>
+    </section>
+    </div>
+
+    
+  </div>
+</div>

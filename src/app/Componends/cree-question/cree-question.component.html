@@ -1,0 +1,53 @@
+@if(isEdit) {
+  <h4>Edit Question</h4>
+} @else {
+  <h4>Create Question</h4>
+}
+
+<form [formGroup]="questionForm" (ngSubmit)="save()">
+  <mat-form-field>
+    <mat-label>Text</mat-label>
+    <input
+      type="text"
+      matInput
+      placeholder="Text"
+      formControlName="text"
+      pattern=".*\s+[a-zA-Z]+\s+.*"
+    />
+    @if (questionForm.get('text')?.hasError('required')) {
+      <mat-error>Text is required</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="button-container">
+    @if(isEdit) {
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="!questionForm.valid"
+      >
+        Update
+      </button>
+    } @else {
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="!questionForm.valid"
+      >
+        Add
+      </button>
+    }
+
+    <button
+      mat-raised-button
+      color="warn"
+      type="button"
+      (click)="router.navigateByUrl('/appmenu')"
+      class="cancel-button"
+    >
+      Cancel
+    </button>
+  </div>
+</form>

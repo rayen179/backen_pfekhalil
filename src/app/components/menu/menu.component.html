@@ -1,0 +1,209 @@
+<div class="menu-header">
+  <div class="banner"></div>
+  <button class="admin-panel-button" (click)="navigateToLogin()">
+    
+    <span>S'inscrire</span>
+  </button>
+  <button class="logout-button" (click)="logout()">
+    <mat-icon>assignment</mat-icon>
+
+
+    <span>S'enregistrer</span>
+  </button>
+</div>
+<div class="dashboard-container">
+  <div class="welcome-header">
+    <h1>Bonjour, bienvenue sur l'espace Utilisateur</h1>
+    <p>Découvrez nos produits d'investissement sélectionnés pour optimiser votre patrimoine</p>
+  </div>
+
+  <div class="products-grid">
+    <!-- Investissement Immobilier -->
+    <div class="product-card">
+      <div class="product-card-header">
+        <div class="product-card-header-top">
+          <div class="product-icon-wrapper">
+            <mat-icon class="product-icon">account_balance</mat-icon>
+          </div>
+          <mat-icon class="graph-icon">bar_chart</mat-icon>
+        </div>
+        <h2>Investissement Immobilier</h2>
+        <p class="description">Découvrez nos opportunités immobilières sélectionnées avec un rendement de 8-12% par an</p>
+      </div>
+      <div class="product-card-body">
+        <ul>
+          <li>Rendement 8-12%</li>
+          <li>Capital protégé</li>
+          <li>Gestion déléguée</li>
+        </ul>
+      </div>
+      <div class="product-card-footer">
+        <button mat-flat-button class="product-button blue-button">
+          <mat-icon>article</mat-icon>
+          Consulter ce produit
+        </button>
+      </div>
+    </div>
+
+    <!-- Portefeuille Actions -->
+    <div class="product-card">
+      <div class="product-card-header dark">
+        <div class="product-card-header-top">
+          <div class="product-icon-wrapper">
+            <mat-icon class="product-icon">trending_up</mat-icon>
+          </div>
+          <mat-icon class="graph-icon">bar_chart</mat-icon>
+        </div>
+        <h2>Portefeuille Actions</h2>
+        <p class="description">Investissez dans un portefeuille diversifié d'actions internationales avec gestion professionnelle</p>
+      </div>
+      <div class="product-card-body">
+        <ul>
+          <li>Diversification globale</li>
+          <li>Gestion active</li>
+          <li>Performance optimisée</li>
+        </ul>
+      </div>
+      <div class="product-card-footer">
+        <button mat-flat-button class="product-button dark-button">
+          <mat-icon>article</mat-icon>
+          Consulter ce produit
+        </button>
+      </div>
+    </div>
+
+    <!-- Obligations Premium -->
+    <div class="product-card">
+      <div class="product-card-header">
+        <div class="product-card-header-top">
+          <div class="product-icon-wrapper">
+            <mat-icon class="product-icon">security</mat-icon>
+          </div>
+          <mat-icon class="graph-icon">bar_chart</mat-icon>
+        </div>
+        <h2>Obligations Premium</h2>
+        <p class="description">Sécurisez vos investissements avec nos obligations d'entreprises notées AAA</p>
+      </div>
+      <div class="product-card-body">
+        <ul>
+          <li>Sécurité maximale</li>
+          <li>Revenus réguliers</li>
+          <li>Capital garanti</li>
+        </ul>
+      </div>
+      <div class="product-card-footer">
+        <button mat-flat-button class="product-button blue-button">
+          <mat-icon>article</mat-icon>
+          Consulter ce produit
+        </button>
+      </div>
+    </div>
+
+    <!-- Crypto-monnaies -->
+    <div class="product-card">
+      <div class="product-card-header dark">
+        <div class="product-card-header-top">
+          <div class="product-icon-wrapper">
+            <mat-icon class="product-icon">link</mat-icon>
+          </div>
+          <mat-icon class="graph-icon">bar_chart</mat-icon>
+        </div>
+        <h2>Crypto-monnaies</h2>
+        <p class="description">Accédez aux cryptomonnaies avec une stratégie professionnelle et sécuritée</p>
+      </div>
+      <div class="product-card-body">
+        <ul>
+          <li>Stratégie DCA</li>
+          <li>Portefeuille équilibré</li>
+          <li>Custody sécurisé</li>
+        </ul>
+      </div>
+      <div class="product-card-footer">
+        <button mat-flat-button class="product-button dark-button">
+          <mat-icon>article</mat-icon>
+          Consulter ce produit
+        </button>
+      </div>
+    </div>
+
+    <!-- PEA Optimisé -->
+    <div class="product-card">
+      <div class="product-card-header">
+        <div class="product-card-header-top">
+          <div class="product-icon-wrapper">
+            <mat-icon class="product-icon">calculate</mat-icon>
+          </div>
+          <mat-icon class="graph-icon">bar_chart</mat-icon>
+        </div>
+        <h2>PEA Optimisé</h2>
+        <p class="description">Maximisez vos avantages fiscaux avec notre PEA géré activement</p>
+      </div>
+      <div class="product-card-body">
+        <ul>
+          <li>Avantage fiscal</li>
+          <li>Gestion optimisée</li>
+          <li>Frais réduits</li>
+        </ul>
+      </div>
+      <div class="product-card-footer">
+        <button mat-flat-button class="product-button blue-button">
+          <mat-icon>article</mat-icon>
+          Consulter ce produit
+        </button>
+      </div>
+    </div>
+
+    <!-- Assurance-Vie Premium -->
+    <div class="product-card">
+      <div class="product-card-header dark">
+        <div class="product-card-header-top">
+          <div class="product-icon-wrapper">
+            <mat-icon class="product-icon">people</mat-icon>
+          </div>
+          <mat-icon class="graph-icon">bar_chart</mat-icon>
+        </div>
+        <h2>Assurance-Vie Premium</h2>
+        <p class="description">Préparez votre retraite avec nos contrats d'assurance-vie performants</p>
+      </div>
+      <div class="product-card-body">
+        <ul>
+          <li>Transmission optimisée</li>
+          <li>Flexibilité totale</li>
+          <li>Performance garantie</li>
+        </ul>
+      </div>
+      <div class="product-card-footer">
+        <button mat-flat-button class="product-button dark-button">
+          <mat-icon>article</mat-icon>
+          Consulter ce produit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions-grid">
+    <div class="action-card">
+      <div class="action-card-header">
+        <mat-icon>people</mat-icon>
+        <h2>Conseil Personnalisé</h2>
+      </div>
+      <p>Bénéficiez d'un accompagnement sur mesure avec nos conseillers experts</p>
+      <button mat-stroked-button class="action-button" (click)="navigateToExpert()">Prendre rendez-vous</button>
+    </div>
+
+    <div class="action-card">
+      <div class="action-card-header">
+        <mat-icon>calculate</mat-icon>
+        <h2>Simulateur d'Investissement</h2>
+      </div>
+      <p>Calculez le potentiel de vos investissements avec nos outils avancés</p>
+      <button mat-stroked-button class="action-button" (click)="navigateToCalcul()">Utiliser le simulateur</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>©2025 Ivestment. Tous Droits Réservés</p>
+  </div>
+</div>
+
+

@@ -1,0 +1,70 @@
+<!-- Fond flou/dégradé -->
+<div class="background-blur"></div>
+
+<!-- Bouton Skip et sélecteur langue en haut à droite -->
+<div class="top-bar">
+  <button class="skip-btn" type="button" (click)="navigateToAcceuil()">
+    <span class="skip-text">Skip this tutorial</span>
+  </button>
+  <div class="lang-select" (click)="onLanguageChange()">
+    <span class="globe-icon">🌐</span>
+    <span class="lang-text">EN</span>
+  </div>
+</div>
+
+<!-- Conteneur principal -->
+<div class="main-container">
+  <!-- Boîte centrale -->
+  <div class="center-box">
+    <div class="welcome-text">Binevenue !</div>
+    <h1 class="main-title">Dans notre site web il y a 3 type d'acteur, quelle est votre type ?</h1>
+    
+    <div class="options-container">
+     
+      
+      <div class="option-card"
+           [class.selected]="selectedOption === 'template'"
+           (click)="selectOption('template')">
+       
+        <div class="option-content">
+          <h3 class="option-title">Vous etes un investisseur ou promoteur</h3>
+          <p class="option-description">
+            <li>un invistiseur qui veut investir dans un projet et un promoteur qui veut promouvoir un projet</li>
+          </p>
+        </div>
+        <button class="select-button" (click)="navigateToAcceuil()">
+          <span>Select</span>
+        </button>
+      </div>
+   
+      <div class="option-card">
+     
+        <div class="option-content">
+          <h3 class="option-title">Vous etes un administrateur</h3>
+          <p class="option-description">
+            <li>un administrateur qui veut administrer un projet</li>
+          </p>
+        </div>
+        <button class="select-button" (click)="navigateToMenuAdmin()">
+          <div>Select</div>
+         
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions et navigation -->
+  <div class="bottom-section">
+    <div class="instructions">
+      <span class="step-number">1</span>
+      <span class="instruction-text">Souhaitez-vous revenir à la page d’accueil ?</span>
+    </div>
+    
+    <div class="navigation-buttons">
+      <button class="nav-button prev-button" type="button" (click)="onPrevious()">
+        <span>Previous</span>
+      </button>
+      
+    </div>
+  </div>
+</div>

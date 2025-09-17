@@ -1,0 +1,54 @@
+<app-header></app-header>
+
+<div class="menu-content">
+  <h1 class="main-title">Services Par Investi Tounsi</h1>
+  <div class="welcome-card">
+    Bonjour Admin, bienvenue sur l'espace admin
+  </div>
+
+  <div class="services-grid">
+    
+  
+    
+    <div class="service-card Indigo" (click)="navigateToEmployeeList()">
+      <div class="icon"><mat-icon>person</mat-icon></div>
+      <div class="service-title">Liste des Employees</div>
+      <button class="service-btn">Accéder aux Liste des Employees</button>
+    </div>
+
+    
+    <div class="service-card Vert" (click)="navigateToProduits()">
+      <div class="icon"><mat-icon>inventory</mat-icon></div>
+      <div class="service-title">Gestion des Produits</div>
+      <button class="service-btn">Accéder à la Gestion des Produits</button>
+    </div>
+    
+    <div class="service-card Orange" (click)="navigateToExpertsJuridiques()">
+      <div class="icon"><mat-icon>gavel</mat-icon></div>
+      <div class="service-title">Experts Juridiques</div>
+      <button class="service-btn">Accéder aux Experts Juridiques</button>
+    </div>
+    <div class="service-card Violet" (click)="navigateToValidation()">
+      <div class="icon"><mat-icon style="color: rgb(246, 246, 246);">check_circle</mat-icon></div>
+      <div class="service-title">Validation</div>
+      <button class="service-btn">Accéder aux Validation</button>
+    </div>
+    <div class="service-card Rouge" (click)="DashboardInvestissement()">
+      <div class="icon"><mat-icon style="color: rgb(246, 246, 246);">trending_up</mat-icon></div>
+      <div class="service-title">Dashboard Investissement</div>
+      <button class="service-btn">Accéder aux Dashboard Investissement</button>
+    </div>
+    <div class="service-card gris" (click)="investissements()">
+      <div class="icon"><mat-icon style="color: rgb(246, 246, 246);">account_balance_wallet</mat-icon></div>
+      <div class="service-title"> Investissement</div>
+      <button class="service-btn">Accéder aux  Investissement</button>
+    </div>
+    <div class="service-card Marron" (click)="demande()">
+      <div class="icon"><mat-icon style="color: rgb(246, 246, 246);">assignment</mat-icon></div>
+      <div class="service-title"> Demande</div>
+      <button class="service-btn">Accéder aux  Demande</button>
+    </div>
+  </div>
+
+</div>
+

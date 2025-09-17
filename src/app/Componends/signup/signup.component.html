@@ -1,0 +1,108 @@
+<app-header></app-header>
+<div class="signup-container">
+  <div class="signup-card">
+    <!-- Partie gauche avec illustration -->
+    <div class="signup-illustration">
+      <div class="illustration-content">
+        <div class="logo-container">
+          <h2>InvestiTounsi</h2>
+        </div>
+        <h2>Rejoignez InvestiTounsi</h2>
+        <p>Découvrez des opportunités d'investissement exceptionnelles en Tunisie</p>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">💼</div>
+            <span>Investissements sécurisés</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📈</div>
+            <span>Croissance garantie</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <span>Données protégées</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partie droite avec formulaire -->
+    <div class="signup-form-section">
+      <div class="form-container">
+        <div class="form-header">
+          <h1>Créer un compte</h1>
+          <p>Commencez votre voyage d'investissement dès aujourd'hui</p>
+        </div>
+
+        <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="signup-form">
+          <div class="input-group">
+            <label for="fullName">Nom complet</label>
+            <input
+              type="text"
+              id="fullName"
+              formControlName="name"
+              placeholder="Votre nom complet"
+              [class.error]="employeeForm.get('name')?.invalid && (employeeForm.get('name')?.dirty || employeeForm.get('name')?.touched)"
+            >
+            <div class="error-message" *ngIf="employeeForm.get('name')?.invalid && (employeeForm.get('name')?.dirty || employeeForm.get('name')?.touched)">
+              <span *ngIf="employeeForm.get('name')?.hasError('required')">Le nom est requis</span>
+              <span *ngIf="employeeForm.get('name')?.hasError('pattern')">Lettres et espaces uniquement</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Adresse email</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              placeholder="john.doe@example.com"
+              [class.error]="employeeForm.get('email')?.invalid && (employeeForm.get('email')?.dirty || employeeForm.get('email')?.touched)"
+            >
+            <div class="error-message" *ngIf="employeeForm.get('email')?.invalid && (employeeForm.get('email')?.dirty || employeeForm.get('email')?.touched)">
+              <span *ngIf="employeeForm.get('email')?.hasError('required')">L'email est requis</span>
+              <span *ngIf="employeeForm.get('email')?.hasError('email') || employeeForm.get('email')?.hasError('pattern')">Format d'email invalide</span>
+            </div>
+            <div class="error-message" *ngIf="error">
+              <span>Cet email est déjà utilisé</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Mot de passe</label>
+            <input
+              type="password"
+              id="password"
+              formControlName="password"
+              placeholder="Créez un mot de passe sécurisé"
+              [class.error]="employeeForm.get('password')?.invalid && (employeeForm.get('password')?.dirty || employeeForm.get('password')?.touched)"
+            >
+            <div class="error-message" *ngIf="employeeForm.get('password')?.invalid && (employeeForm.get('password')?.dirty || employeeForm.get('password')?.touched)">
+              <span *ngIf="employeeForm.get('password')?.hasError('required')">Le mot de passe est requis</span>
+              <span *ngIf="employeeForm.get('password')?.hasError('pattern')">Format de mot de passe invalide</span>
+            </div>
+
+            
+            <div class="password-requirements">
+              <p>Le mot de passe doit contenir:</p>
+              <ul>
+                <li [class.valid]="hasLowerCase()">Une lettre minuscule</li>
+                <li [class.valid]="hasUpperCase()">Une lettre majuscule</li>
+                <li [class.valid]="hasNumber()">Un chiffre</li>
+                <li [class.valid]="hasMinLength()">8 caractères minimum</li>
+              </ul>
+            </div>
+          </div>
+
+          <button type="submit" class="signup-btn" [disabled]="employeeForm.invalid">
+            Créer mon compte
+          </button>
+
+          <div class="login-redirect">
+            <p>Déjà inscrit? <a routerLink="/login" class="login-link">Se connecter</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,141 @@
+.admin-container {
+  max-width: 400px;
+  margin: 3rem auto;
+  padding: 2.5rem 2rem 1.5rem 2rem;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  text-align: center;
+  position: relative;
+}
+
+.security-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.icon-shield {
+  display: inline-block;
+  width: 56px;
+  height: 56px;
+  background: #e6f0ff;
+  border-radius: 50%;
+  position: relative;
+}
+.icon-shield::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 32px;
+  background: url('data:image/svg+xml;utf8,<svg fill="none" height="32" viewBox="0 0 28 32" width="28" xmlns="http://www.w3.org/2000/svg"><path d="M14 2L25 6V14C25 22.5 14 30 14 30C14 30 3 22.5 3 14V6L14 2Z" stroke="%23007bff" stroke-width="2" fill="white"/></svg>') center/contain no-repeat;
+  position: absolute;
+  left: 14px;
+  top: 12px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.code-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.code-inputs input {
+  width: 56px;
+  height: 56px;
+  font-size: 2rem;
+  text-align: center;
+  border: 1.5px solid #dbeafe;
+  border-radius: 12px;
+  background: #f8fbff;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.code-inputs input:focus {
+  border: 2px solid #007bff;
+  background: #e6f0ff;
+}
+
+button {
+  width: 100%;
+  padding: 0.8rem 0;
+  font-size: 1.1rem;
+  background: #dbeafe;
+  color: #222;
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.verifier:hover{
+  background-color: #5f74a1;
+  transition: background 0.2s, color 0.2s;
+}
+
+button:enabled {
+  background: #007bff;
+  color: #fff;
+}
+
+button:disabled {
+  background: #dbeafe;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #dc3545;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+
+
+.icon-lock::before {
+  content: '\1F512';
+  font-size: 1.1rem;
+}
+
+
+
+.navigation-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-button {
+  padding: 12px 24px;
+  font-size: 15px;
+}
+.nav-button {
+  background: #fff;
+  border: 1px solid #e3eafc;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a237e;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+  outline: none;
+}
+.nav-button:hover{
+  color: #45609b;
+  background: #fff;
+}

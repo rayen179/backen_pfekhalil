@@ -1,0 +1,134 @@
+<app-header></app-header>
+
+<div *ngIf="produit"  >
+<div class="fonds-header">
+  <div class="fonds-badge">{{ produit.nom  }}</div>
+  <h1 class="fonds-title">{{ produit.nom  }}</h1>
+  <p class="fonds-desc">
+    Investissez dans l’avenir de la technologie avec un rendement potentiel de 12-15% par an
+  </p>
+  <div class="fonds-stats">
+    <div class="stat-card">
+      <div class="stat-value">{{ produit.pourcentage }}%</div>
+      <div class="stat-label">Rendement cible</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Date de Début :</div>
+      <div class="stat-label">{{ produit.dateDeDebut | date:'shortDate' }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Date de Fin :</div>
+      <div class="stat-label">{{ produit.dateDeFin | date:'shortDate' }}</div>
+    </div>  
+  </div>
+</div>
+
+<div class="fonds-main">
+  <div class="fonds-left">
+    <div class="fonds-card">
+      <h2>À propos de ce produit d’investissement</h2>
+      <div class="image-container">
+      <img class="produit-image" [src]="'https://localhost:7004/Upload/' + produit.image" alt="{{ produit.nom }}"> </div>
+     <p></p>
+      <p>Bienvenue sur ma Investi Tounsi en ligne "{{ produit.description }}"</p>
+
+    </div>
+   
+  </div>
+  <div class="fonds-right">
+    <div class="fonds-card invest-card">
+      <!-- Bouton J'adore -->
+      <button class="btn-jadore" [class.liked]="isAime" (click)="isAime ? retirerAime() : aimerProduit()">
+        <span class="heart" [class.filled]="isAime">&#10084;</span>
+        J'adore
+      </button>
+      <div class="invest-title">Investir maintenant</div>
+      <div class="invest-amount">{{ minInvestment }}DT</div>
+      <div class="invest-min">Investissement minimum</div>
+      <button class="btn-invest" (click)="openInvestmentModal()">Investir maintenant</button>
+      <div class="invest-note">Paiement sécurisé - Régulé AMF</div>
+    </div>
+    <div class="fonds-card legal-card">
+      <div class="legal-title">Informations légales</div>
+      <div class="legal-info">
+        <div>Frais de gestion : <b>1,5%/an</b></div>
+        <div>Durée recommandée : <b>3-5 ans</b></div>
+        <div>Niveau de risque : <span class="badge-risque">Modéré</span></div>
+      </div>
+      <div class="legal-note">
+        Les performances passées ne préjugent pas des performances futures.
+      </div>
+    </div>
+    <div class="fonds-card legal-card">
+      <div class="legal-title" >Informations Pour calculer vos gains</div>
+      <div class="legal-note">
+        Pour utilisez notre simulateur pour prévoir vos gains et optimiser votre stratégie d'investissement.
+      </div> <br>
+      <button class="btn-invest" (click)="calcule()">Calculer vos gains</button>
+      
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Modal d'investissement -->
+<div class="investment-modal" *ngIf="showInvestmentModal" (click)="closeModal($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Investir dans {{ produit?.nom }}</h2>
+      
+      <button class="close-button" (click)="closeModal($event)">×</button>
+    </div>
+    
+    <div class="investment-overview">
+      <div class="overview-item">
+        <div class="overview-icon">📈</div>
+        <div class="overview-label">Rendement espéré</div>
+        <div class="overview-value">{{ produit?.pourcentage }}%</div>
+      </div>
+      <div class="overview-item">
+        <div class="overview-icon">💰</div>
+       
+        <div class="overview-label">Montant de Produit</div>
+        <div class="overview-value">{{ produit?.montant }}DT</div>
+        
+      </div>
+    </div>
+    
+    <div class="user-balance">
+      <div class="balance-icon">💎</div>
+      <div class="balance-label">Votre solde</div>
+      <div class="balance-value">{{ userBalance }}DT</div>
+    </div>
+    
+    <div class="investment-input">
+      <label>Montant à investir (en DT)</label>
+      <div class="input-container">
+        <input 
+          type="number" 
+          [(ngModel)]="investmentAmount" 
+          [min]="minInvestment"
+          [max]="userBalance"
+          class="amount-input"
+        >
+        <div class="input-controls">
+          <button class="control-btn" (click)="incrementAmount()">▲</button>
+          <button class="control-btn" (click)="decrementAmount()">▼</button>
+          <span class="currency">€</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeModal($event)">Annuler</button>
+      <button class="btn-confirm" (click)="confirmInvestment()" [disabled]="!canInvest()">Confirmer</button>
+    </div>
+    
+    <div class="investment-disclaimer">
+      <div class="disclaimer-icon">ℹ️</div>
+      <div class="disclaimer-text">
+        <strong>Important :</strong> Tout investissement présente des risques. Les performances passées ne préjugent pas des performances futures.
+      </div>
+    </div>
+  </div>
+</div>

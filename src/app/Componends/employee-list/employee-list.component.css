@@ -1,0 +1,109 @@
+.cont {
+  display: flex;
+  justify-content: center;
+  
+  padding: 5px;
+  margin: 300px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 12px 0 8px 0;
+  font-size: 13px;
+  color: #b0b8c1;
+  border-top: 1px solid #3a5e9f;
+  margin-top: 10px;
+}
+.banner {
+  position: relative;
+  background-image: url('../../../assets/logo.png');
+  background-size: contain; /* Changez 'cover' en 'contain' pour éviter l'étirement */
+  background-repeat: no-repeat; /* Empêche la répétition de l'image */
+  background-color: #ffffff; /* Ajoutez un fond uni si nécessaire */
+  color: #ff0000c7;
+  display: flex;
+  justify-content: flex-start; /* Alignement à gauche pour le logo */
+  min-height: 80px; /* Hauteur minimale pour la bannière */
+  width: 100%; /* Largeur adaptative */
+}
+.admin-panel-button, .logout-button {
+  display: flex;
+  align-items: center;
+  background-color: #4285F4;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.3s;
+  margin-right: 10px;
+}
+.logout-button {
+  background-color: transparent;
+  color: #444;
+  border: none;
+  margin-right: 0;
+}
+.admin-panel-button mat-icon, .logout-button mat-icon {
+  margin-right: 8px;
+  font-size: 20px;
+}
+.admin-panel-button:hover {
+  background-color: #3367d6;
+}
+.logout-button:hover {
+  color: #f77f7f;
+  background: #f0f4fa;
+}
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 12px 32px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  margin-bottom: 24px;
+}
+@media (max-width: 600px) {
+  .menu-header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 8px;
+  }
+  .menu-content {
+    padding: 0 5px;
+  }
+}
+
+.button-container {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.search-container {
+  margin: 20px 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 500px;
+  padding: 12px 20px;
+  margin: 8px 0;
+  border: 2px solid #ccc;
+  border-radius: 25px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}

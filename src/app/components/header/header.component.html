@@ -1,0 +1,39 @@
+<div class="menu-header">
+    <div class="banner" (click)="acceuil()"></div>
+    <button class="logout-button" (click)="navigateToFAQ()">
+      <span>FAQ</span>
+    </button>
+    <button class="logout-button" (click)="Contact()">
+        <span>Contact</span>
+    </button>
+    <button class="logout-button" *ngIf="!isLoggedIn" (click)="login()">
+        <span>Login</span>
+    </button>
+    <button class="logout-button" *ngIf="!isLoggedIn" (click)="signup()">
+        <span>Registrer</span>
+    </button>
+    
+    <button class="logout-button" *ngIf="isLoggedIn"  (click)="produitaimer()">
+      <mat-icon>bookmark</mat-icon>
+      <span>Favori</span>
+    </button>
+    <button class="logout-button" *ngIf="isLoggedIn"  (click)="profile()">
+      <mat-icon>person</mat-icon>
+      <span>Profil</span>
+    </button>
+  
+    <button class="logout-button" *ngIf="isLoggedIn"  (click)="MesProduits()">
+      <span>Charger vous argent</span>
+    </button>
+    
+    <button class="logout-button" *ngIf="isLoggedIn"  (click)="MesProduits()">
+      <span>Mes Produits</span>
+    </button>
+    <button class="logout-button" *ngIf="isLoggedIn"  (click)="ValidationExpertComponent()">
+      <span>Expert</span>
+    </button>
+    <button class="logout-button" *ngIf="isLoggedIn" id="signout" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Déconnexion</span>
+    </button>
+  </div>

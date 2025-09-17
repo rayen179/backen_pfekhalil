@@ -1,0 +1,39 @@
+<div class="code-analyzer-container" *ngIf="employee">
+    <button class="back-button" type="button" (click)="goBack()">
+      <i class="material-icons">arrow_back</i> Annuler
+    </button>   
+    
+    <h2>Modifier Employé</h2>
+    
+    <form (ngSubmit)="updateEmployee(employee)" class="correction-analysis">
+      <div class="structure-correction">
+        <label for="name">Nom:</label>
+        <input id="name" type="text" [(ngModel)]="employee.name" name="name" required>
+      </div>
+
+      <div class="structure-correction">
+        <label for="email">Email:</label>
+        <input id="email" type="email" [(ngModel)]="employee.email" name="email" required>
+      </div>
+      <div class="structure-correction">
+        <label for="type_utilisateur">Type d'utilisateur:</label>
+        <input id="type_utilisateur" type="text" [(ngModel)]="employee.type_utilisateur" name="type_utilisateur" >
+      </div>
+  
+      <div class="structure-correction">
+        <label for="password">Mot de passe:</label>
+        <input id="password" type="password" [(ngModel)]="employee.password" name="password" required>
+      </div>
+      <div class="structure-correction">
+        <label for="nb_point">Nombre des points:</label>
+        <input id="nb_point" type="number" [(ngModel)]="employee.nb_point" name="nb_point" required>
+      </div>
+      
+      <button type="submit" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Enregistrer</span>
+        <span *ngIf="isLoading">Enregistrement...</span>
+      </button>
+    </form>
+  </div>
+  
+  <div *ngIf="isLoading" class="response">Chargement...</div>   

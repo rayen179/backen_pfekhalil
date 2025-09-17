@@ -1,0 +1,25 @@
+<div class="user-page">
+  <div class="user-profile">
+    <h2>Réinitialiser le mot de passe</h2>
+    <div class="button-container">
+        <mat-list-item>
+          <button class="return-button" mat-button routerLink="/login"  >
+
+            <mat-icon class="icon">arrow_back</mat-icon>
+
+          </button>
+        </mat-list-item>
+     </div>
+
+
+
+    <div class="profile-item" >
+      <label for="email">Email :</label>
+      <input id="email" type="email" formControlName="email" />
+    </div>
+
+    <div class="btn-block">
+      <button type="submit" (click)="updateProfile()">Mettre à jour</button>
+    </div>
+  </div>
+</div>

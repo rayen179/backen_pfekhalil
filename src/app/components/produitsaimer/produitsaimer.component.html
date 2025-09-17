@@ -1,0 +1,47 @@
+<app-header></app-header>
+<div class="menu-header">
+<div *ngIf="produitsAimes.length > 0; else aucunProduit">
+  
+<div class="main-title"><mat-icon>bookmark</mat-icon> Mes Favoris</div>
+  <div class="products-grid">
+    <div *ngFor="let produit of produitsAimes" class="product-card">
+      <div class="card-top">
+        <img [src]="'https://localhost:7004/upload/' + produit.image" alt="{{ produit.nom }}" class="card-img">
+      </div>
+      <div class="card-content">
+        <h3>{{ produit.nom }}</h3>
+        <p class="card-desc">{{ produit.description }}</p>
+        <div class="card-amount">
+          <span class="euro-icon">DT</span>
+          <span class="amount">{{ produit.montant }}</span>
+        </div>
+        <div class="card-progress">
+          <span>Progression</span>
+          <div class="progress-bar">
+            <div class="progress" [style.width]="produit.pourcentage + '%' "></div>
+          </div>
+          <span class="progress-value">{{ produit.pourcentage }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #aucunProduit>
+  <div class="empty-favorites-card">
+    <div class="empty-favorites-icon">
+      <!-- Icône cœur SVG -->
+      <svg width="64" height="64" fill="none" stroke="#6c7a89" stroke-width="3" viewBox="0 0 24 24">
+        <path d="M12 21s-6.5-5.2-9-8.5C-1.5 7.5 3.5 3 7.5 6.5c2.5 2.2 4.5 4.5 4.5 4.5s2-2.3 4.5-4.5C20.5 3 25.5 7.5 21 12.5c-2.5 3.3-9 8.5-9 8.5z"/>
+      </svg>
+    </div>
+    <div class="empty-favorites-title">Aucun favori pour le moment</div>
+    <div class="empty-favorites-desc">
+      Ajoutez des produits d'investissement à vos favoris en cliquant sur "J'adore"
+    </div>
+    <app-footer></app-footer>
+  </div>
+</ng-template>
+
+</div>
+

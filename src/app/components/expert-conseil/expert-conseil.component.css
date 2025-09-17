@@ -1,0 +1,196 @@
+/* General Body Styles */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.produit-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Expert Header */
+.expert-header {
+  background: linear-gradient(90deg, #3b5998 0%, #1e3c72 100%);
+  color: #fff;
+  border-radius: 10px;
+  padding: 24px 32px 16px 32px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.expert-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.7rem;
+}
+
+.expert-header p {
+  margin: 0 0 18px 0;
+  font-size: 1.1rem;
+}
+
+.expert-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 12px;
+}
+
+.expert-stats > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.expert-stats .icon {
+  font-size: 2rem;
+}
+
+.stat-desc {
+  font-size: 0.95em;
+  color: #cfd8dc;
+}
+
+/* Expert Cards */
+.expert-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.expert-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 20px 18px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #e3e3e3;
+}
+
+.expert-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.expert-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #3b5998;
+}
+
+.expert-role {
+  font-size: 0.98em;
+  color: #3b5998;
+}
+
+.expert-badge {
+  background: #e3eaff;
+  color: #1e3c72;
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-size: 0.85em;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.expert-rating {
+  color: #fbc02d;
+  font-size: 1.05em;
+}
+
+.expert-desc {
+  font-size: 1em;
+  color: #333;
+}
+
+.expert-info {
+  font-size: 0.97em;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+.expert-info > div {
+  margin-bottom: 2px;
+}
+
+.expert-certifs {
+  margin: 6px 0 10px 0;
+}
+
+.expert-certifs span {
+  background: #f1f1f1;
+  color: #3b5998;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.9em;
+  margin-right: 6px;
+  display: inline-block;
+}
+
+.expert-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 0;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s;
+}
+
+.expert-btn:hover {
+  background: #1e3c72;
+}
+
+/* Expert Footer */
+.expert-footer {
+  background: #f5f8ff;
+  border-radius: 10px;
+  padding: 18px 24px;
+  text-align: center;
+  color: #1e3c72;
+  margin-top: 24px;
+}
+
+.expert-footer h3 {
+  margin: 0 0 6px 0;
+}
+
+.expert-dispo {
+  font-size: 0.98em;
+  color: #3b5998;
+  margin-top: 4px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 14px;
+  color: #6c757d;
+  margin-top: 20px;
+  border-top: 1px solid #e9ecef;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .expert-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .expert-stats {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

@@ -1,0 +1,55 @@
+<app-header></app-header>
+<div class="menu-header">
+    
+  
+  <div class="demande-container">
+    <h2 class="main-title">Charger votre argent</h2>
+  
+    <!-- Formulaire d'ajout/modification -->
+    <div class="demande-card" style="margin-bottom: 32px;">
+      <div class="card-content">
+        <h3>{{ isEditing ? 'Modifier une Demande' : 'Ajouter une Nouvelle Demande' }}</h3>
+        <form #demandeForm="ngForm" (ngSubmit)="onSubmit(demandeForm)">
+          <div class="demandes-grid">
+            <div>
+              <label for="name">Nom</label>
+              <input type="text" id="name" name="name" [(ngModel)]="demande.Name" required class="form-input">
+  
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" [(ngModel)]="demande.email" required class="form-input">
+            </div>
+            <div>
+              <label for="montantDemander">Montant Demandé</label>
+              <input type="number" id="montantDemander" name="montantDemander" [(ngModel)]="demande.montantDemander" required class="form-input">
+  
+              <label for="image">Récu</label>
+              <input type="file" id="image" name="image" (change)="onFileSelected($event)" class="form-input">
+            </div>
+          </div>
+          <div style="margin-top: 18px; display: flex; gap: 12px;">
+            <button type="submit" class="discover-btn" [disabled]="demandeForm.invalid">
+              {{ isEditing ? 'Mettre à jour' : 'Ajouter' }}
+            </button>
+            <button type="button" class="discover-btn" style="background:#e0e0e0;color:#263238;" (click)="resetForm()" *ngIf="isEditing">
+              Annuler
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  
+    
+    <app-footer></app-footer>
+  </div>
+  
+  <!-- Image Modal -->
+  <div *ngIf="showImageModal" class="image-modal" (click)="closeImageModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeImageModal()">
+        <mat-icon>close</mat-icon>
+      </button>
+      <img [src]="modalImageSrc" [alt]="modalImageAlt" class="modal-image">
+      <div class="modal-caption">{{ modalImageAlt }}</div>
+    </div>
+  </div>
+  

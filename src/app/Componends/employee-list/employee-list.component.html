@@ -1,0 +1,97 @@
+<div class="menu-header">
+  <div class="banner"></div>
+  <button class="admin-panel-button" (click)="navigateToaccueil()">
+    <mat-icon>home</mat-icon>
+    <span>Espace Admin</span>
+  </button>
+  <button class="logout-button" id="signout" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Déconnexion</span>
+  </button>
+</div>
+
+@if(employeeList && employeeList.length>0){
+  <div class="search-container">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="filterEmployees()"
+      placeholder="Rechercher un employé..."
+      class="search-input"
+    >
+  </div>
+
+  <div class="button-container">
+    <button mat-raised-button color="primary" (click)="openCreateDialog()">Ajouter Employee</button>
+  </div>
+
+  <table mat-table [dataSource]="filteredEmployeeList">
+    <!-- Name Column -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>Id</th>
+      <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+    </ng-container>
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let element">{{ element.email }}</td>
+    </ng-container>
+    <ng-container matColumnDef="type_utilisateur">
+      <th mat-header-cell *matHeaderCellDef>Type d'utilisateur</th>
+      <td mat-cell *matCellDef="let element">{{ element.type_utilisateur }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="password">
+      <th mat-header-cell *matHeaderCellDef>Password</th>
+      <td mat-cell *matCellDef="let element">{{ element.password }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="nb_point">
+      <th mat-header-cell *matHeaderCellDef>Nombre des points</th>
+      <td mat-cell *matCellDef="let element">{{ element.nb_point }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="action">
+      <th mat-header-cell *matHeaderCellDef>Action</th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-raised-button id="signout" href="#"  color="warn" (click)="delete(element.id)">Supprimer</button>
+        <button mat-raised-button color="primary" (click)="navigateToEdit(element.id)" class="mr-4">Modifier</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+}
+<div class="footer-bottom">
+  ©2025 Investi Tounsi. Tous Droits Réservés
+</div>
+<style>
+  .back-button {
+  display: flex;
+  align-items: center;
+  background-color: #4285F4;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px ;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.back-button:hover {
+  background-color: #3367d6;
+  transform: translateY(-2px);
+}
+
+.back-button i {
+  margin-right: 8px;
+  font-size: 20px;
+}
+</style>

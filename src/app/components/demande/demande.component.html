@@ -1,0 +1,55 @@
+<app-header></app-header>
+
+ 
+
+<div class="demande-container">
+  <h2 class="main-title">Gestion des Demandes</h2>
+
+  <!-- Formulaire d'ajout/modification -->
+ 
+
+  <!-- Liste des demandes sous forme de cartes -->
+  <div class="demandes-grid">
+    <div class="demande-card" *ngFor="let d of demandes">
+      <div class="card-top">
+        <div class="image-container">
+          <img [src]="'https://localhost:7004/demande/' + d.image" alt="" style="width: 100px; height: 100px; object-fit: cover;" />
+          <div class="image-overlay">
+            <button class="zoom-button" (click)="openImageModal('https://localhost:7004/demande/' + d.image, d.Name)">
+              <mat-icon>zoom_in</mat-icon>
+            </button>
+          </div>
+        </div>
+        <span class="card-badge">Demande</span>
+      </div>
+      <div class="card-content">
+        <h3>{{ d.Name }}</h3>
+        <p class="card-desc">{{ d.email }}</p>
+        <div class="card-amount">
+          <span class="euro-icon">€</span>
+          <span class="amount">{{ d.montantDemander }}</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          
+          <button class="discover-btn" style="background:#f44336;" (click)="deleteDemande(d.id)">
+            <i class="bi bi-trash"></i> Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    ©2025 Investi Tounsi. Tous Droits Réservés
+  </div>
+</div>
+
+<!-- Image Modal -->
+<div *ngIf="showImageModal" class="image-modal" (click)="closeImageModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closeImageModal()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <img [src]="modalImageSrc" [alt]="modalImageAlt" class="modal-image">
+    <div class="modal-caption">{{ modalImageAlt }}</div>
+  </div>
+

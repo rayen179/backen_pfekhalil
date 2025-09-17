@@ -1,0 +1,17 @@
+<div class="admin-container">
+  <div class="security-icon">
+    <span class="icon-shield"></span>
+  </div>
+  <h2>Vérification d'administrateur</h2>
+  <p>Veuillez entrer le code </p>
+  <div class="code-inputs">
+    <input type="text" maxlength="1" pattern="[0-9]*" inputmode="numeric" [(ngModel)]="codeDigits[0]" (input)="onInput(0, $event)" #input0>
+    <input type="text" maxlength="1" pattern="[0-9]*" inputmode="numeric" [(ngModel)]="codeDigits[1]" (input)="onInput(1, $event)" #input1>
+    <input type="text" maxlength="1" pattern="[0-9]*" inputmode="numeric" [(ngModel)]="codeDigits[2]" (input)="onInput(2, $event)" #input2>
+    <input type="text" maxlength="1" pattern="[0-9]*" inputmode="numeric" [(ngModel)]="codeDigits[3]" (input)="onInput(3, $event)" #input3>
+  </div>
+  <div class="navigation-buttons">
+    <button class="nav-button prev-button" [disabled]="!isCodeComplete()" (click)="verifyCode()">Vérifier</button>
+    <button class="nav-button prev-button" type="button" (click)="onGetStarted()">Previous</button>
+  </div>
+</div>
